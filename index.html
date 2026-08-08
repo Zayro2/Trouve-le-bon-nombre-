@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8"><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="theme-color"
+    content="#08090d"
+>
+
+<title>Nombre du Jour</title>
+
+<link
+    rel="stylesheet"
+    href="style.css"
+>
+
+</head><body><div class="app"><!-- HEADER -->
+
+<header class="header">
+
+    <button
+        class="iconButton"
+        onclick="showHelp()"
+    >
+        ?
+    </button>
+
+    <div class="title">
+
+        <h1>🔢 NOMBRE DU JOUR</h1>
+
+        <span id="date">
+            Aujourd'hui
+        </span>
+
+    </div>
+
+    <button
+        class="iconButton"
+        onclick="showStats()"
+    >
+        📊
+    </button>
+
+</header>
+
+
+<!-- JEU -->
+
+<main class="game">
+
+    <div class="subtitle">
+
+        Trouve le nombre entre
+        <strong>10</strong> et
+        <strong>999</strong>
+
+        <br>
+
+        Tu as seulement
+        <strong>5 essais</strong>
+
+    </div>
+
+
+    <div class="attempt">
+
+        <span id="attemptText">
+            Essai 1 / 5
+        </span>
+
+        <span id="message"></span>
+
+    </div>
+
+
+    <!-- HISTORIQUE -->
+
+    <div
+        id="history"
+        class="history"
+    ></div>
+
+
+    <!-- INPUT -->
+
+    <div class="numberDisplay">
+
+        <input
+            id="numberInput"
+            type="number"
+            inputmode="numeric"
+            min="10"
+            max="999"
+            placeholder="?"
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <button
+        id="guessButton"
+        class="guessButton"
+        onclick="submitGuess()"
+    >
+        DEVINER
+    </button>
+
+
+    <div
+        id="hint"
+        class="hint"
+    >
+        Entre un nombre pour commencer
+    </div>
+
+</main>
+
+</div><!-- =========================
+     RESULTAT
+========================= --><div
+    id="resultScreen"
+    class="overlay hidden"
+><div class="panel">
+
+    <button
+        class="closeButton"
+        onclick="closeOverlay()"
+    >
+        ✕
+    </button>
+
+    <div id="resultEmoji">
+        🎯
+    </div>
+
+    <h2 id="resultTitle">
+        BIEN JOUÉ !
+    </h2>
+
+    <p id="resultText">
+        Tu as trouvé le nombre !
+    </p>
+
+    <div class="secretNumber">
+
+        <span>
+            NOMBRE DU JOUR
+        </span>
+
+        <strong id="secretNumber">
+            000
+        </strong>
+
+    </div>
+
+    <div class="resultStreak">
+
+        🔥 Série :
+        <strong id="resultStreak">
+            0
+        </strong>
+
+    </div>
+
+    <div
+        id="countdown"
+        class="countdown"
+    ></div>
+
+    <button
+        class="mainButton"
+        onclick="closeOverlay()"
+    >
+        CONTINUER
+    </button>
+
+</div>
+
+</div><!-- =========================
+     STATISTIQUES
+========================= --><div
+    id="statsScreen"
+    class="overlay hidden"
+><div class="panel">
+
+    <button
+        class="closeButton"
+        onclick="closeOverlay()"
+    >
+        ✕
+    </button>
+
+    <h2>
+        📊 STATISTIQUES
+    </h2>
+
+    <div class="statsGrid">
+
+        <div>
+
+            <strong id="played">
+                0
+            </strong>
+
+            <span>
+                JOUÉS
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong id="wins">
+                0
+            </strong>
+
+            <span>
+                VICTOIRES
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong id="streak">
+                0
+            </strong>
+
+            <span>
+                SÉRIE
+            </span>
+
+        </div>
+
+        <div>
+
+            <strong id="maxStreak">
+                0
+            </strong>
+
+            <span>
+                RECORD
+            </span>
+
+        </div>
+
+    </div>
+
+    <h3>
+        VICTOIRES PAR ESSAI
+    </h3>
+
+    <div id="distribution"></div>
+
+</div>
+
+</div><!-- =========================
+     AIDE
+========================= --><div
+    id="helpScreen"
+    class="overlay hidden"
+><div class="panel">
+
+    <button
+        class="closeButton"
+        onclick="closeOverlay()"
+    >
+        ✕
+    </button>
+
+    <h2>
+        🎯 COMMENT JOUER ?
+    </h2>
+
+    <p class="helpText">
+
+        Chaque jour, un nouveau nombre
+        entre <strong>10</strong> et
+        <strong>999</strong> est choisi.
+
+        <br><br>
+
+        Tu disposes de seulement
+        <strong>5 essais</strong>.
+
+        <br><br>
+
+        🔼 <strong>PLUS</strong> :
+        le nombre recherché est plus grand.
+
+        <br><br>
+
+        🔽 <strong>MOINS</strong> :
+        le nombre recherché est plus petit.
+
+        <br><br>
+
+        À toi de trouver la bonne stratégie
+        pour te rapprocher du nombre !
+
+    </p>
+
+</div>
+
+</div><script src="game.js"></script></body></html>

@@ -1,0 +1,650 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  
+  -webkit-tap-highlight-color: transparent;
+  }
+
+:root {
+--bg: #08090d;
+--panel: #11131a;
+--panel2: #191c24;
+--border: #292d38;
+
+--text: #f5f7fb;
+--muted: #858b99;
+
+--green: #39b875;
+--red: #c94b4b;
+
+}
+
+body {
+min-height: 100vh;
+
+background: var(--bg);
+
+color: var(--text);
+
+font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+}
+
+button,
+input {
+font-family: inherit;
+}
+
+.app {
+width: 100%;
+max-width: 520px;
+
+min-height: 100vh;
+
+margin: auto;
+
+}
+
+/* HEADER */
+
+.header {
+height: 72px;
+
+padding: 0 12px;
+
+display: grid;
+
+grid-template-columns:
+    48px 1fr 48px;
+
+align-items: center;
+
+border-bottom:
+    1px solid var(--border);
+
+}
+
+.title {
+text-align: center;
+}
+
+.title h1 {
+font-size: 15px;
+
+font-weight: 900;
+
+letter-spacing: 1px;
+
+}
+
+.title span {
+display: block;
+
+margin-top: 5px;
+
+color: var(--muted);
+
+font-size: 10px;
+
+text-transform: capitalize;
+
+}
+
+.iconButton {
+width: 40px;
+height: 40px;
+
+border:
+    1px solid var(--border);
+
+border-radius: 12px;
+
+background: var(--panel2);
+
+color: white;
+
+font-size: 16px;
+
+cursor: pointer;
+
+}
+
+.iconButton:active {
+transform: scale(.9);
+}
+
+/* JEU */
+
+.game {
+padding:
+28px 18px 40px;
+
+text-align: center;
+
+}
+
+.subtitle {
+color: var(--muted);
+
+font-size: 14px;
+
+line-height: 1.6;
+
+}
+
+.subtitle strong {
+color: white;
+}
+
+/* ESSAIS */
+
+.attempt {
+margin-top: 24px;
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+}
+
+#attemptText {
+color: var(--muted);
+
+font-size: 12px;
+
+font-weight: 800;
+
+}
+
+#message {
+color: white;
+
+font-size: 12px;
+
+font-weight: 800;
+
+}
+
+/* HISTORIQUE */
+
+.history {
+min-height: 190px;
+
+margin:
+    18px 0;
+
+display: flex;
+
+flex-direction: column;
+
+gap: 8px;
+
+}
+
+.historyItem {
+min-height: 52px;
+
+padding:
+    10px 16px;
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+border:
+    1px solid var(--border);
+
+border-radius: 13px;
+
+background: var(--panel);
+
+animation:
+    appear .2s ease;
+
+}
+
+.historyNumber {
+font-size: 20px;
+
+font-weight: 900;
+
+}
+
+.historyResult {
+font-size: 11px;
+
+font-weight: 900;
+
+letter-spacing: .5px;
+
+}
+
+.historyResult.plus {
+color: var(--green);
+}
+
+.historyResult.minus {
+color: var(--red);
+}
+
+@keyframes appear {
+
+from {
+    opacity: 0;
+
+    transform:
+        translateY(8px);
+}
+
+to {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+}
+
+/* INPUT */
+
+.numberDisplay {
+margin-top: 15px;
+}
+
+#numberInput {
+width: 100%;
+
+height: 82px;
+
+border:
+    2px solid var(--border);
+
+border-radius: 20px;
+
+outline: none;
+
+background: var(--panel);
+
+color: white;
+
+text-align: center;
+
+font-size: 42px;
+
+font-weight: 900;
+
+transition:
+    border-color .15s,
+    transform .15s;
+
+}
+
+#numberInput:focus {
+border-color: #596170;
+
+transform: scale(1.01);
+
+}
+
+#numberInput::placeholder {
+color: #454a56;
+}
+
+/* BOUTON */
+
+.guessButton {
+width: 100%;
+
+height: 55px;
+
+margin-top: 12px;
+
+border: none;
+
+border-radius: 15px;
+
+background: var(--green);
+
+color: white;
+
+font-size: 13px;
+
+font-weight: 900;
+
+letter-spacing: 1px;
+
+cursor: pointer;
+
+}
+
+.guessButton:active {
+transform: scale(.97);
+}
+
+.guessButton:disabled {
+opacity: .4;
+
+cursor: not-allowed;
+
+}
+
+/* INDICATION */
+
+.hint {
+min-height: 24px;
+
+margin-top: 18px;
+
+color: var(--muted);
+
+font-size: 13px;
+
+font-weight: 800;
+
+}
+
+/* OVERLAY */
+
+.overlay {
+position: fixed;
+
+inset: 0;
+
+z-index: 100;
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+padding: 18px;
+
+background:
+    rgba(0, 0, 0, .78);
+
+backdrop-filter:
+    blur(8px);
+
+}
+
+.hidden {
+display: none !important;
+}
+
+/* PANEL */
+
+.panel {
+position: relative;
+
+width: 100%;
+max-width: 400px;
+
+padding:
+    30px 22px;
+
+border:
+    1px solid var(--border);
+
+border-radius: 24px;
+
+background: var(--panel);
+
+text-align: center;
+
+box-shadow:
+    0 25px 80px
+    rgba(0, 0, 0, .55);
+
+}
+
+.closeButton {
+position: absolute;
+
+top: 12px;
+right: 12px;
+
+width: 35px;
+height: 35px;
+
+border: none;
+
+border-radius: 10px;
+
+background: var(--panel2);
+
+color: white;
+
+cursor: pointer;
+
+}
+
+.closeButton:active {
+transform: scale(.9);
+}
+
+/* RESULTAT */
+
+#resultEmoji {
+margin-bottom: 10px;
+
+font-size: 48px;
+
+}
+
+#resultTitle {
+margin-bottom: 8px;
+
+font-size: 23px;
+
+}
+
+#resultText {
+color: var(--muted);
+
+font-size: 13px;
+
+line-height: 1.5;
+
+}
+
+.secretNumber {
+margin:
+22px 0;
+
+padding: 20px;
+
+border-radius: 17px;
+
+background: var(--panel2);
+
+}
+
+.secretNumber span {
+display: block;
+
+margin-bottom: 7px;
+
+color: var(--muted);
+
+font-size: 9px;
+
+letter-spacing: 1.5px;
+
+}
+
+.secretNumber strong {
+font-size: 38px;
+
+letter-spacing: 3px;
+
+}
+
+.resultStreak {
+color: var(--muted);
+
+font-size: 13px;
+
+}
+
+.resultStreak strong {
+color: white;
+}
+
+.countdown {
+margin-top: 15px;
+
+color: var(--muted);
+
+font-size: 12px;
+
+}
+
+.mainButton {
+width: 100%;
+
+height: 50px;
+
+margin-top: 22px;
+
+border: none;
+
+border-radius: 14px;
+
+background: var(--green);
+
+color: white;
+
+font-weight: 900;
+
+cursor: pointer;
+
+}
+
+/* STATS */
+
+.statsGrid {
+display: grid;
+
+grid-template-columns:
+    repeat(4, 1fr);
+
+gap: 8px;
+
+margin:
+    20px 0 28px;
+
+}
+
+.statsGrid div {
+display: flex;
+
+flex-direction: column;
+
+gap: 5px;
+
+}
+
+.statsGrid strong {
+font-size: 22px;
+}
+
+.statsGrid span {
+color: var(--muted);
+
+font-size: 8px;
+
+}
+
+.panel h3 {
+margin-bottom: 15px;
+
+color: var(--muted);
+
+font-size: 12px;
+
+}
+
+.distributionRow {
+display: flex;
+
+align-items: center;
+
+gap: 8px;
+
+margin: 7px 0;
+
+}
+
+.distributionNumber {
+width: 15px;
+
+color: var(--muted);
+
+font-size: 11px;
+
+}
+
+.distributionBar {
+min-width: 25px;
+
+height: 23px;
+
+padding:
+    0 8px;
+
+display: flex;
+
+align-items: center;
+
+justify-content: flex-end;
+
+border-radius: 5px;
+
+background: var(--green);
+
+font-size: 11px;
+
+font-weight: 900;
+
+}
+
+/* AIDE */
+
+.helpText {
+color: #aeb3be;
+
+font-size: 14px;
+
+line-height: 1.7;
+
+}
+
+.helpText strong {
+color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 360px) {
+
+.game {
+    padding-left: 13px;
+    padding-right: 13px;
+}
+
+#numberInput {
+    height: 75px;
+
+    font-size: 36px;
+}
+
+}
